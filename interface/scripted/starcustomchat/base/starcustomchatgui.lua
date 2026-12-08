@@ -906,7 +906,7 @@ function processEvents(screenPosition)
             self.customChat:processQueue()
           else
             local lineHeight = self.customChat.config.fontSize + self.customChat.config.spacings.lines
-            self.customChat:offsetCanvas(event.data.mouseWheel * -lineHeight * (input.key("LShift") and 2 or 1))
+            self.customChat:offsetCanvas(event.data.mouseWheel * -lineHeight * (input.key("LShift") and 4 or 1))
           end
         end
       elseif event.type == "KeyDown" then
