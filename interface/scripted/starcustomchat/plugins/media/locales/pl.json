@@ -4,5 +4,6 @@
   "media.play": "Odtwórz dźwięk (%.1f s)",
   "media.stop": "Zatrzymaj dźwięk",
   "media.playback_error": "Nie udało się odtworzyć tego dźwięku.",
-  "media.gif_invalid": "Nie wysłano GIF-a. Ten GIF jest uszkodzony lub używa nieobsługiwanych funkcji."
+  "media.gif_invalid": "Nie wysłano GIF-a. Ten GIF jest uszkodzony lub używa nieobsługiwanych funkcji.",
+  "media.unsupported": "Ten format multimediów nie jest obsługiwany. Zaktualizuj OpenStarbound do wersji 0.1.16"
 }

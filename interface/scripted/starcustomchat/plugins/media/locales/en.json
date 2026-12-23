@@ -4,5 +4,6 @@
   "media.play": "Play audio (%.1f s)",
   "media.stop": "Stop audio",
   "media.playback_error": "This audio could not be played.",
-  "media.gif_invalid": "GIF not sent. This GIF is damaged or uses unsupported features."
+  "media.gif_invalid": "GIF not sent. This GIF is damaged or uses unsupported features.",
+  "media.unsupported": "This media format is not supported. Update OpenStarbound to version 0.1.16"
 }

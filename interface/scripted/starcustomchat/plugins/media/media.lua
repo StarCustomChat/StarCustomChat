@@ -68,7 +68,11 @@ end
 function media:formatIncomingMessage(message)
   local media = type(message.data) == "table" and message.data.media
   if type(media) == "string" and self:getMedia(message, media) then
-    message.text = media
+    if not self.supported then
+      message.text = string.format("^gray;[[%s]]", starcustomchat.utils.getTranslation("media.unsupported"))
+    else 
+      message.text = media
+    end
   end
   return message
 end

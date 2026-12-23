@@ -4,5 +4,6 @@
   "media.play": "Audio afspelen (%.1f s)",
   "media.stop": "Audio stoppen",
   "media.playback_error": "Deze audio kon niet worden afgespeeld.",
-  "media.gif_invalid": "GIF niet verzonden. Deze GIF is beschadigd of gebruikt niet-ondersteunde functies."
+  "media.gif_invalid": "GIF niet verzonden. Deze GIF is beschadigd of gebruikt niet-ondersteunde functies.",
+  "media.unsupported": "Dette medieformat understøttes ikke. Opdater OpenStarbound til version 0.1.16"
 }
