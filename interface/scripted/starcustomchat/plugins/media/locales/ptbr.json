@@ -4,5 +4,6 @@
   "media.play": "Reproduzir áudio (%.1f s)",
   "media.stop": "Parar áudio",
   "media.playback_error": "Não foi possível reproduzir este áudio.",
-  "media.gif_invalid": "GIF não enviado. Este GIF está danificado ou usa recursos não compatíveis."
+  "media.gif_invalid": "GIF não enviado. Este GIF está danificado ou usa recursos não compatíveis.",
+  "media.unsupported": "Este formato de mídia não é compatível. Atualize o OpenStarbound para a versão 0.1.16"
 }

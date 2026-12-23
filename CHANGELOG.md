@@ -1,9 +1,6 @@
 ## Bugfixes
-Media: Changed the way media are being sent. Instead of sending the whole string as a text, send the necessary info in message.data.
-Media: Added the byte limits of the sent asset paths.
-Media: Set the max image size to 255x255
-@lumikalt: Fixed freezing of the chat pane on character's death.
-CharacterVoice: Clear the character voice soundpool on uninit.
+Fixed the command description not changing the wrap width on chat resize.
+Media messages now warn on receive if OpenStarbound version is not compatible
 
 ## Features
-Increased the Character Voice length to 4 seconds. Use this power for good, never for evil!
+Made the shift held scrolling two times faster.

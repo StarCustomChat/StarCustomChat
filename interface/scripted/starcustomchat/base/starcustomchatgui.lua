@@ -577,6 +577,22 @@ function setWidgetWidth(widgetName, width)
   end
 end
 
+function setCommandDescriptionWrapWidth(width)
+  if self.commandDescriptionWrapWidth == width then
+    return
+  end
+
+  local guiConfig = config.getParameter("gui")
+  local labelConfig = sb.jsonMerge(
+    guiConfig["lytCommandPreview"]["children"]["lblDescription"],
+    {wrapWidth = width}
+  )
+
+  widget.removeChild("lytCommandPreview", "lblDescription")
+  widget.addChild("lytCommandPreview", labelConfig, "lblDescription")
+  self.commandDescriptionWrapWidth = width
+end
+
 function setResizableWidgetWidths(chatParameters, sizes)
   local bodyWidth = chatParameters.chatBodyWidth or widget.getSize(self.canvasName)[1]
   local bodyLeft = widget.getPosition("imgTextbox")[1]
@@ -591,6 +607,7 @@ function setResizableWidgetWidths(chatParameters, sizes)
   setWidgetWidth("lytCommandPreview", bodyWidth)
   setWidgetWidth("lytCommandPreview.imgBackground", math.max(1, bodyWidth - 1))
   setWidgetWidth("lytCommandPreview.imgStretchDescription", bodyWidth)
+  setCommandDescriptionWrapWidth(math.max(1, bodyWidth - 6))
   setWidgetWidth("background", bodyWidth)
   setWidgetWidth("backgroundImage", bodyWidth)
   setWidgetWidth("frameImage", bodyWidth)
@@ -774,6 +791,10 @@ function resizeChatToPaneSize(paneSize)
   applyChatSizeSettings(self.customChat.config, self.chatSizeSettings)
   setSizes(self.customChat.config)
 
+  if self.commandPreview and #self.commandPreview.entries > 0 then
+    self.customChat:drawCommandPreview(self.commandPreview.entries, self.commandPreview.selected)
+  end
+
   if oldWidth ~= self.customChat.config.chatBodyWidth then
     createTotallyFakeWidgets(
       self.customChat.config.wrapWidthFullMode,
@@ -885,7 +906,7 @@ function processEvents(screenPosition)
             self.customChat:processQueue()
           else
             local lineHeight = self.customChat.config.fontSize + self.customChat.config.spacings.lines
-            self.customChat:offsetCanvas(event.data.mouseWheel * -lineHeight * (input.key("LShift") and 2 or 1))
+            self.customChat:offsetCanvas(event.data.mouseWheel * -lineHeight * (input.key("LShift") and 4 or 1))
           end
         end
       elseif event.type == "KeyDown" then
